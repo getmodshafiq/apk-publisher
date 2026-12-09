@@ -1,20 +1,58 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=1280">
   <meta name="theme-color" content="#0b1020">
-  <title>App Library — Discover Apps</title>
+  <title>getmodshafiq — Discover Apps</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="app.js"></script>
-
-  <!-- Adsterra Popunder -->
-  <script data-cfasync="false" src="https://afders.org/1/978774585d689c61033b9388af51049f"></script>
+  <style>
+    html, body {
+      min-width: 1200px;
+      overflow-x: auto;
+    }
+    .topbar, main, footer {
+      min-width: 1200px;
+    }
+    .hero {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+    }
+    .app-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    .wa-box {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .wa-desc {
+      margin: 0;
+      font-weight: 500;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #25D366;
+      color: #0b1020;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./"><span class="brand-mark">A</span><span>App<span class="brand-light">Library</span></span></a>
+  <a class="brand" href="./"><span class="brand-mark">A</span><span>getmodshafiq</span></a>
   <nav>
     <a class="active" href="./">Home</a>
     <a href="#apps">Apps</a>
@@ -30,6 +68,10 @@
         <a class="primary-link" href="#apps">Explore apps <span>↗</span></a>
         <a class="primary-link" href="https://arwf.org/4/d4d134ec33bf9db24a8345ed36e7802e" target="_blank" rel="noopener noreferrer">Smartlink <span>↗</span></a>
       </div>
+      <div class="wa-box">
+        <p class="wa-desc">Join Our WhatsApp Channel For More Details</p>
+        <a class="wa-btn" href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer">Join Now <span>↗</span></a>
+      </div>
     </div>
     <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tile tile-back">✦</div><div class="hero-tile tile-front"><span>APP</span><b>LIBRARY</b><small>DISCOVER MORE</small></div><div class="spark spark-a">✧</div><div class="spark spark-b">✦</div></div>
   </section>
@@ -37,18 +79,17 @@
     <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Explore apps</h2></div><span class="app-count" id="app-count">Loading…</span></div>
     <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search apps…" aria-label="Search apps"></div>
 
-    <!-- Adsterra Native Banner -->
-    <div style="margin:18px 0;">
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/cb243f6ec9317a374bd0c8f8c3488ec9"></script>
-      <div id="container-cb243f6ec9317a374bd0c8f8c3488ec9"></div>
-    </div>
-
     <div id="app-grid" class="app-grid"><div class="empty-state">Loading apps…</div></div>
   </section>
 </main>
-<footer><a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>App<span class="brand-light">Library</span></span></a><span>© <span id="year"></span> App Library</span></footer>
+<footer><a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>getmodshafiq</span></a><span>© <span id="year"></span> getmodshafiq</span></footer>
 
-<!-- Adsterra Social Bar -->
-<script data-cfasync="false" src="https://bicea.org/14/5de69b7606bb451552f779f2c6b8d0f3"></script>
+<script type="text/javascript">
+    var app_url = 'https://shrinkme.io/';
+    var app_api_token = '87566cb792264eeb58cddf0e5f4002301f732a68';
+    var app_advert = 2;
+    var app_exclude_domains = ["mega.nz"];
+</script>
+<script src='//shrinkme.io/js/full-page-script.js'></script>
 </body>
 </html>
