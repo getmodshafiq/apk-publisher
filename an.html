@@ -2,34 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1020"><title>Admin — App Library</title>
+  <meta name="theme-color" content="#06122d"><title>GETMODSHAFIQ — Admin Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="admin.js"></script>
 </head>
 <body class="admin-body">
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span><span>App<span class="brand-light">Library</span></span></a><nav><a href="index.html">View website ↗</a></nav></header>
-<main class="admin-main">
-  <section class="admin-heading"><span class="eyebrow">PRIVATE WORKSPACE</span><h1>Admin <span>Panel</span></h1><p>Sign in to publish and manage app listings.</p></section>
-  <section class="admin-card" id="login-card">
-    <div class="card-icon">⌑</div><h2>Welcome back</h2><p class="muted">Sign in with your authorized admin email.</p>
-    <form id="login-form"><label>Email address<input id="email" type="email" autocomplete="username" placeholder="you@example.com" required></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></label><button class="button full" type="submit">Sign in <span>→</span></button></form>
-    <p class="notice" id="login-message" role="status"></p>
-  </section>
-  <section class="admin-card hidden" id="dashboard">
-    <div class="dashboard-top"><div><span class="eyebrow">PUBLISHING</span><h2>Add a new app</h2></div><button class="text-button" id="logout">Log out ↗</button></div>
-    <form id="publish-form">
-      <label>Upload app icon <span class="label-note">PNG, JPG or WEBP · max 3 MB</span><input id="icon-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
-      <div class="preview-row"><img id="icon-preview" alt="Icon preview" class="icon-preview hidden"><span class="muted">Choose an image to preview it</span></div>
-      <label>App name<input id="app-name" type="text" maxlength="70" placeholder="Enter app name" required></label>
-      <label>App download URL<input id="app-url" type="url" placeholder="https://example.com/app.apk" required></label>
-      <button class="button full" type="submit" id="publish-button">Publish app <span>↗</span></button>
-    </form>
-    <p class="notice" id="publish-message" role="status"></p>
-    <div class="manage-heading"><h3>Published apps</h3><span class="app-count" id="admin-count">0 apps</span></div>
-    <div id="admin-list" class="admin-list"><p class="muted">Loading…</p></div>
-  </section>
-</main>
-<footer><span>App Library · Admin workspace</span><a href="index.html">Back to website</a></footer>
-</body></html>
+  <header class="topbar admin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">GETMOD<span>SHAFIQ</span></span></a>
+    <nav class="main-nav"><a href="index.html"><span class="nav-symbol">⌂</span> View website</a></nav>
+    <div class="header-actions"><span class="workspace-label"><i></i> PRIVATE WORKSPACE</span></div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-heading">
+      <span class="eyebrow"><i></i> WEBSITE MANAGEMENT</span>
+      <h1>Admin <span>Workspace</span></h1>
+      <p>Publish new apps and manage the apps currently available in your GETMODSHAFIQ library.</p>
+    </section>
+    <section class="admin-card" id="login-card">
+      <div class="admin-card-icon">◈</div><span class="eyebrow">SECURE ACCESS</span>
+      <h2>Welcome back</h2><p class="muted">Sign in with your authorized administrator account.</p>
+      <form id="login-form">
+        <label>Email address<input id="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <button class="button full" type="submit">Sign in to dashboard <span>→</span></button>
+      </form>
+      <p class="notice" id="login-message" role="status"></p>
+    </section>
+    <section class="admin-card admin-dashboard hidden" id="dashboard">
+      <div class="dashboard-top"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h2>Publish a new app</h2><p class="muted">Add an app icon and its download link to your public library.</p></div><button class="text-button" id="logout">Log out ↗</button></div>
+      <form id="publish-form">
+        <label>Upload app icon <span class="label-note">PNG, JPG or WEBP · max 3 MB</span><input id="icon-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <div class="preview-row"><img id="icon-preview" alt="Icon preview" class="icon-preview hidden"><span class="muted">Choose an image to preview it</span></div>
+        <label>App name<input id="app-name" type="text" maxlength="70" placeholder="Enter app name" required></label>
+        <label>App download URL<input id="app-url" type="url" placeholder="https://example.com/app.apk" required></label>
+        <button class="button full" type="submit" id="publish-button">Publish app <span>↗</span></button>
+      </form>
+      <p class="notice" id="publish-message" role="status"></p>
+      <div class="manage-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h3>Published apps</h3></div><span class="app-count" id="admin-count">0 apps</span></div>
+      <div id="admin-list" class="admin-list"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+  <footer class="site-footer admin-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">GETMOD<span>SHAFIQ</span></span></a><span class="copyright">Private admin workspace · <a href="index.html">Back to website</a></span></footer>
+</body>
+</html>
