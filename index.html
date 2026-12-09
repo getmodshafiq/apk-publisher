@@ -1,95 +1,112 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=1280">
-  <meta name="theme-color" content="#0b1020">
-  <title>getmodshafiq — Discover Apps</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06122d">
+  <meta name="description" content="GETMODSHAFIQ — discover and download apps from one place.">
+  <title>GETMODSHAFIQ — Apps & Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="app.js"></script>
-  <style>
-    html, body {
-      min-width: 1200px;
-      overflow-x: auto;
-    }
-    .topbar, main, footer {
-      min-width: 1200px;
-    }
-    .hero {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-    }
-    .app-grid {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-    .wa-box {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .wa-desc {
-      margin: 0;
-      font-weight: 500;
-    }
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background: #25D366;
-      color: #0b1020;
-      font-weight: 700;
-      text-decoration: none;
-    }
-  </style>
 </head>
-<body>
-<header class="topbar">
-  <a class="brand" href="./"><span class="brand-mark">A</span><span>getmodshafiq</span></a>
-  <nav>
-    <a class="active" href="./">Home</a>
-    <a href="#apps">Apps</a>
-  </nav>
-</header>
-<main>
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow"><i></i> YOUR APP COLLECTION</span>
-      <h1>Find your next<br><span>favorite app.</span></h1>
-      <p>Explore a curated collection of apps. Simple, clean and always easy to access.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-        <a class="primary-link" href="#apps">Explore apps <span>↗</span></a>
-        <a class="primary-link" href="https://arwf.org/4/d4d134ec33bf9db24a8345ed36e7802e" target="_blank" rel="noopener noreferrer">Smartlink <span>↗</span></a>
-      </div>
-      <div class="wa-box">
-        <p class="wa-desc">Join Our WhatsApp Channel For More Details</p>
-        <a class="wa-btn" href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer">Join Now <span>↗</span></a>
-      </div>
+<body class="site-body">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="GETMODSHAFIQ home">
+      <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+      <span class="brand-name">GETMOD<span>SHAFIQ</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="./"><span class="nav-symbol">⌂</span> Home</a>
+      <a href="#apps"><span class="nav-symbol">▦</span> Apps</a>
+      <a href="#latest"><span class="nav-symbol">✦</span> New releases</a>
+      <a href="an.html"><span class="nav-symbol">▣</span> Admin</a>
+    </nav>
+    <div class="header-actions">
+      <label class="header-search" for="search"><span>⌕</span><input id="search" type="search" placeholder="Search apps..." aria-label="Search apps"></label>
+      <a class="header-download" href="#apps"><span>↓</span> Explore apps</a>
     </div>
-    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tile tile-back">✦</div><div class="hero-tile tile-front"><span>APP</span><b>LIBRARY</b><small>DISCOVER MORE</small></div><div class="spark spark-a">✧</div><div class="spark spark-b">✦</div></div>
-  </section>
-  <section class="apps-section" id="apps">
-    <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>Explore apps</h2></div><span class="app-count" id="app-count">Loading…</span></div>
-    <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search apps…" aria-label="Search apps"></div>
+  </header>
 
-    <div id="app-grid" class="app-grid"><div class="empty-state">Loading apps…</div></div>
-  </section>
-</main>
-<footer><a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>getmodshafiq</span></a><span>© <span id="year"></span> getmodshafiq</span></footer>
+  <main class="page-shell">
+    <section class="hero-layout">
+      <div class="hero-panel">
+        <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> YOUR DIGITAL APP DESTINATION</span>
+          <h1>GETMOD<span>SHAFIQ</span></h1>
+          <h2>Discover apps.<br><span>Make more possible.</span></h2>
+          <p>Explore our growing collection of apps and find the tools, creativity and entertainment you’re looking for.</p>
+          <div class="hero-buttons">
+            <a class="primary-link" href="#apps"><span>↓</span> Explore apps</a>
+            <a class="secondary-link" href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer"><span>↗</span> Join WhatsApp</a>
+          </div>
+          <div class="hero-trust"><span><i>✓</i> Easy discovery</span><span><i>✓</i> Direct app listings</span><span><i>✓</i> Simple downloads</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+          <div class="floating-icon icon-settings">⚙</div><div class="floating-icon icon-play">▶</div>
+          <div class="phone">
+            <div class="phone-camera"></div>
+            <div class="phone-brand">GETMOD<span>SHAFIQ</span></div>
+            <div class="phone-caption">APPS FOR EVERY DAY</div>
+            <div class="phone-apps"><i>✦</i><i>▶</i><i>♫</i><i>▧</i><i>⚡</i><i>◈</i></div>
+            <div class="phone-line"></div><div class="phone-line short"></div>
+          </div>
+          <div class="visual-spark spark-a">✧</div><div class="visual-spark spark-b">✦</div>
+        </div>
+        <div class="hero-pagination"><i class="selected"></i><i></i><i></i></div>
+      </div>
 
-<script type="text/javascript">
+      <aside class="latest-panel" id="latest">
+        <div class="panel-heading"><div><span class="eyebrow">FRESH FROM THE LIBRARY</span><h2>Latest apps</h2></div><span class="live-dot"></span></div>
+        <div id="latest-list" class="latest-list"><p class="loading-copy">Loading latest apps...</p></div>
+        <a class="panel-link" href="#apps">Browse all apps <span>→</span></a>
+      </aside>
+    </section>
+
+    <section class="benefit-strip" aria-label="Website highlights">
+      <div class="benefit"><span class="benefit-icon cyan">▦</span><div><b>App collection</b><small>Explore available apps</small></div></div>
+      <div class="benefit"><span class="benefit-icon purple">⌕</span><div><b>Quick search</b><small>Find apps with ease</small></div></div>
+      <div class="benefit"><span class="benefit-icon blue">↓</span><div><b>Easy access</b><small>Open app download links</small></div></div>
+      <div class="benefit"><span class="benefit-icon gold">✦</span><div><b>New additions</b><small>See recently published apps</small></div></div>
+    </section>
+
+    <section class="apps-section" id="apps">
+      <div class="section-top">
+        <div><span class="eyebrow">EXPLORE THE COLLECTION</span><h2>Apps library</h2><p>Find your next useful app.</p></div>
+        <div class="section-meta"><span class="app-count" id="app-count">Loading...</span><a href="#top" class="back-top">Back to top ↑</a></div>
+      </div>
+      <div class="apps-toolbar">
+        <div class="toolbar-title"><span class="toolbar-grid">▦</span> All available apps</div>
+        <div class="toolbar-search"><span>⌕</span><input id="search-secondary" type="search" placeholder="Filter this collection..." aria-label="Filter apps"></div>
+      </div>
+      <div id="app-grid" class="app-grid"><div class="empty-state">Loading apps...</div></div>
+    </section>
+
+    <section class="community-banner">
+      <div class="community-art" aria-hidden="true"><span>✦</span><b>G</b><i>+</i></div>
+      <div class="community-copy"><span class="eyebrow">STAY IN THE LOOP</span><h2>More updates. More discoveries.</h2><p>Join the GETMODSHAFIQ WhatsApp Channel for updates and new app announcements.</p></div>
+      <a href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer" class="community-button">Join channel <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="./"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">GETMOD<span>SHAFIQ</span></span></a>
+    <div class="footer-links"><a href="#apps">Apps</a><a href="an.html">Admin</a><a href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+    <span class="copyright">© <span id="year"></span> GETMODSHAFIQ. All rights reserved.</span>
+  </footer>
+
+  <script>
     var app_url = 'https://shrinkme.io/';
     var app_api_token = '87566cb792264eeb58cddf0e5f4002301f732a68';
     var app_advert = 2;
     var app_exclude_domains = ["mega.nz"];
-</script>
-<script src='//shrinkme.io/js/full-page-script.js'></script>
+  </script>
+  <script src="//shrinkme.io/js/full-page-script.js"></script>
 </body>
 </html>
