@@ -111,7 +111,7 @@
     (function () {
       var allowed = app_domains.map(function (d) { return d.toLowerCase(); });
       document.addEventListener('click', function (e) {
-        var link = e.target.closest('#app-grid a[href], #latest-list a[href]');
+        var link = e.target.closest('#app-grid a[href], #latest-list a[href], .search-top-results a[href]');
         if (!link) return;
         var href = link.getAttribute('href');
         if (!href || href.indexOf('shrinkme.io') !== -1) return;
@@ -125,6 +125,94 @@
           }
         } catch (err) {}
       }, true);
+    })();
+  </script>
+  <script>
+    (function () {
+      var inputs = [document.getElementById('search'), document.getElementById('search-secondary')].filter(Boolean);
+      if (!inputs.length) return;
+
+      function attachBox(input) {
+        var wrapper = input.closest('.header-search, .toolbar-search') || input.parentElement;
+        if (getComputedStyle(wrapper).position === 'static') {
+          wrapper.style.position = 'relative';
+        }
+        var box = document.createElement('div');
+        box.className = 'search-top-results';
+        box.style.cssText = 'display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:260px;max-height:320px;overflow-y:auto;background:#071534;border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:8px;z-index:9999;box-shadow:0 12px 30px rgba(0,0,0,0.45);';
+        wrapper.appendChild(box);
+
+        function collectApps() {
+          var seen = {};
+          var items = [];
+          var cards = document.querySelectorAll('#app-grid > *, #latest-list > *');
+          cards.forEach(function (card) {
+            if (card.classList.contains('empty-state') || card.classList.contains('loading-copy')) return;
+            var text = (card.innerText || '').trim();
+            if (!text) return;
+            var lines = text.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            var title = lines[0] || text;
+            var linkEl = card.querySelector('a[href]');
+            var href = linkEl ? linkEl.getAttribute('href') : '#apps';
+            var key = title.toLowerCase() + '|' + href;
+            if (!seen[key]) {
+              seen[key] = true;
+              items.push({ title: title, subtitle: lines.slice(1).join(' • '), href: href, card: card });
+            }
+          });
+          return items;
+        }
+
+        function renderResults() {
+          var q = input.value.trim().toLowerCase();
+          if (!q) {
+            box.style.display = 'none';
+            box.innerHTML = '';
+            return;
+          }
+          var matches = collectApps().filter(function (item) {
+            return item.title.toLowerCase().indexOf(q) !== -1 || item.subtitle.toLowerCase().indexOf(q) !== -1;
+          });
+          box.innerHTML = '';
+          if (!matches.length) {
+            var msg = document.createElement('div');
+            msg.style.cssText = 'color:#ff3b30;font-weight:700;font-size:13px;padding:10px 12px;text-align:center;';
+            msg.textContent = 'this app is coming soon';
+            box.appendChild(msg);
+            box.style.display = 'block';
+            return;
+          }
+          matches.slice(0, 8).forEach(function (item) {
+            var row = document.createElement('a');
+            row.href = item.href;
+            row.style.cssText = 'display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;color:#ffffff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.08);';
+            row.onmouseenter = function () { row.style.background = 'rgba(255,255,255,0.08)'; };
+            row.onmouseleave = function () { row.style.background = 'transparent'; };
+            var nameEl = document.createElement('strong');
+            nameEl.style.cssText = 'font-size:13px;color:#ffffff;';
+            nameEl.textContent = item.title;
+            row.appendChild(nameEl);
+            if (item.subtitle) {
+              var subEl = document.createElement('span');
+              subEl.style.cssText = 'font-size:11px;color:#9fb3d9;';
+              subEl.textContent = item.subtitle;
+              row.appendChild(subEl);
+            }
+            box.appendChild(row);
+          });
+          box.style.display = 'block';
+        }
+
+        input.addEventListener('input', renderResults);
+        input.addEventListener('focus', renderResults);
+        document.addEventListener('click', function (e) {
+          if (!wrapper.contains(e.target)) {
+            box.style.display = 'none';
+          }
+        });
+      }
+
+      inputs.forEach(attachBox);
     })();
   </script>
 </body>
