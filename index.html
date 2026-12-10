@@ -96,16 +96,36 @@
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="./"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">GETMOD<span>SHAFIQ</span></span></a>
-    <div class="footer-links"><a href="#apps">Apps</a><a href="an.html">Admin</a><a href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+    <div class="footer-links"><a href="#apps">Apps</a><a href="https://whatsapp.com/channel/0029VbCNUegHAdNeeU5yZ330" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
     <span class="copyright">© <span id="year"></span> GETMODSHAFIQ. All rights reserved.</span>
   </footer>
 
-  <script>
+  <script type="text/javascript">
     var app_url = 'https://shrinkme.io/';
     var app_api_token = '87566cb792264eeb58cddf0e5f4002301f732a68';
     var app_advert = 2;
-    var app_exclude_domains = ["mega.nz"];
+    var app_domains = ["MediaFire.com","mega.nz","drive.google.com","docs.google.com","drive.usercontent.google.com","lh3.googleusercontent.com","googleusercontent.com"];
   </script>
   <script src="//shrinkme.io/js/full-page-script.js"></script>
+  <script>
+    (function () {
+      var allowed = app_domains.map(function (d) { return d.toLowerCase(); });
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('#app-grid a[href], #latest-list a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('shrinkme.io') !== -1) return;
+        try {
+          var host = new URL(href, window.location.origin).hostname.toLowerCase();
+          var matched = allowed.some(function (d) { return host === d || host.endsWith('.' + d); });
+          if (matched) {
+            e.preventDefault();
+            var targetUrl = app_url + 'full?api=' + encodeURIComponent(app_api_token) + '&url=' + btoa(href) + '&type=' + app_advert;
+            window.open(targetUrl, link.target || '_self');
+          }
+        } catch (err) {}
+      }, true);
+    })();
+  </script>
 </body>
 </html>
