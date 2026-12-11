@@ -80,10 +80,10 @@
   <script>
     (function () {
       function getSupabaseConfig() {
-        var cfg = window.CONFIG || window.config || window.SUPABASE_CONFIG || {};
+        var cfg = window.APP_CONFIG || {};
         return {
-          url: cfg.supabaseUrl || cfg.SUPABASE_URL || window.SUPABASE_URL || '',
-          key: cfg.supabaseAnonKey || cfg.supabaseKey || cfg.SUPABASE_ANON_KEY || window.SUPABASE_ANON_KEY || ''
+          url: cfg.SUPABASE_URL || '',
+          key: cfg.SUPABASE_ANON_KEY || ''
         };
       }
 
@@ -151,7 +151,7 @@
         var listEl = document.getElementById('country-breakdown-list');
         var cfg = getSupabaseConfig();
         if (!cfg.url || !cfg.key) {
-          if (listEl) listEl.innerHTML = '<p class="muted" style="margin:0;">config.js mein Supabase URL/Key detect nahi hui.</p>';
+          if (listEl) listEl.innerHTML = '<p class="muted" style="margin:0;">APP_CONFIG mein SUPABASE_URL / SUPABASE_ANON_KEY nahi mila.</p>';
           return;
         }
         var token = getAccessToken() || cfg.key;
