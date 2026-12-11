@@ -35,6 +35,34 @@
     </section>
     <section class="admin-card admin-dashboard hidden" id="dashboard">
       <div class="dashboard-top"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h2>Publish a new app</h2><p class="muted">Add an app icon and its download link to your public library.</p></div><button class="text-button" id="logout">Log out ↗</button></div>
+
+      <div id="visitor-analytics-box" style="margin:16px 0 22px;padding:16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <span class="eyebrow">TRAFFIC OVERVIEW</span>
+            <h3 style="margin:2px 0 0;">Visitor Analytics</h3>
+          </div>
+          <button type="button" class="text-button" id="refresh-visitors-btn">↻ Refresh stats</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px;">
+          <div style="padding:12px;border-radius:10px;background:rgba(6,18,45,0.75);border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:12px;color:#9fb3d9;">Total Visits</div>
+            <div id="total-visits-count" style="font-size:22px;font-weight:800;margin-top:4px;">0</div>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:rgba(6,18,45,0.75);border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:12px;color:#9fb3d9;">Unique Visitors</div>
+            <div id="unique-visitors-count" style="font-size:22px;font-weight:800;margin-top:4px;">0</div>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:rgba(6,18,45,0.75);border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:12px;color:#9fb3d9;">Countries Detected</div>
+            <div id="countries-total-count" style="font-size:22px;font-weight:800;margin-top:4px;">0</div>
+          </div>
+        </div>
+        <div id="country-breakdown-list" style="display:flex;flex-direction:column;gap:8px;">
+          <p class="muted" style="margin:0;">Loading visitor countries…</p>
+        </div>
+      </div>
+
       <form id="publish-form">
         <label>Upload app icon <span class="label-note">PNG, JPG or WEBP · max 3 MB</span><input id="icon-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
         <div class="preview-row"><img id="icon-preview" alt="Icon preview" class="icon-preview hidden"><span class="muted">Choose an image to preview it</span></div>
@@ -48,5 +76,118 @@
     </section>
   </main>
   <footer class="site-footer admin-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">GETMOD<span>SHAFIQ</span></span></a><span class="copyright">Private admin workspace · <a href="index.html">Back to website</a></span></footer>
+
+  <script>
+    (function () {
+      function getSupabaseConfig() {
+        var cfg = window.CONFIG || window.config || window.SUPABASE_CONFIG || {};
+        return {
+          url: cfg.supabaseUrl || cfg.SUPABASE_URL || window.SUPABASE_URL || '',
+          key: cfg.supabaseAnonKey || cfg.supabaseKey || cfg.SUPABASE_ANON_KEY || window.SUPABASE_ANON_KEY || ''
+        };
+      }
+
+      function getAccessToken() {
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') !== -1) {
+              var raw = JSON.parse(localStorage.getItem(k) || 'null');
+              var token = (raw && (raw.access_token || (raw.currentSession && raw.currentSession.access_token)));
+              if (token) return token;
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function renderStats(rows) {
+        var totalEl = document.getElementById('total-visits-count');
+        var uniqueEl = document.getElementById('unique-visitors-count');
+        var countriesCountEl = document.getElementById('countries-total-count');
+        var listEl = document.getElementById('country-breakdown-list');
+        if (!totalEl || !uniqueEl || !countriesCountEl || !listEl) return;
+
+        var totalVisits = rows.length;
+        var uniqueSet = {};
+        var countryMap = {};
+
+        rows.forEach(function (r) {
+          if (r.visitor_id) uniqueSet[r.visitor_id] = true;
+          var cName = (r.country && String(r.country).trim()) || 'Unknown';
+          var cCode = (r.country_code && String(r.country_code).trim()) || 'UN';
+          var key = cName + ' (' + cCode + ')';
+          countryMap[key] = (countryMap[key] || 0) + 1;
+        });
+
+        var sortedCountries = Object.keys(countryMap)
+          .map(function (k) { return { label: k, count: countryMap[k] }; })
+          .sort(function (a, b) { return b.count - a.count; });
+
+        totalEl.textContent = String(totalVisits);
+        uniqueEl.textContent = String(Object.keys(uniqueSet).length);
+        countriesCountEl.textContent = String(sortedCountries.length);
+
+        if (!sortedCountries.length) {
+          listEl.innerHTML = '<p class="muted" style="margin:0;">Abhi tak koi visitor log record nahi hua.</p>';
+          return;
+        }
+
+        listEl.innerHTML = '';
+        sortedCountries.forEach(function (item) {
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:13px;';
+          var left = document.createElement('span');
+          left.textContent = item.label;
+          var right = document.createElement('strong');
+          right.textContent = item.count + (item.count === 1 ? ' visit' : ' visits');
+          row.appendChild(left);
+          row.appendChild(right);
+          listEl.appendChild(row);
+        });
+      }
+
+      function loadVisitorStats() {
+        var listEl = document.getElementById('country-breakdown-list');
+        var cfg = getSupabaseConfig();
+        if (!cfg.url || !cfg.key) {
+          if (listEl) listEl.innerHTML = '<p class="muted" style="margin:0;">config.js mein Supabase URL/Key detect nahi hui.</p>';
+          return;
+        }
+        var token = getAccessToken() || cfg.key;
+        fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/visitor_logs?select=visitor_id,country,country_code,created_at&order=created_at.desc&limit=5000', {
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': 'Bearer ' + token
+          }
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            renderStats(Array.isArray(data) ? data : []);
+          })
+          .catch(function (err) {
+            if (listEl) listEl.innerHTML = '<p class="muted" style="margin:0;">Stats load nahi ho sakay (' + err.message + '). Login check karein ya RLS policy verify karein.</p>';
+          });
+      }
+
+      var refreshBtn = document.getElementById('refresh-visitors-btn');
+      if (refreshBtn) refreshBtn.addEventListener('click', loadVisitorStats);
+
+      var dash = document.getElementById('dashboard');
+      if (dash && !dash.classList.contains('hidden')) {
+        loadVisitorStats();
+      }
+      if (dash) {
+        new MutationObserver(function () {
+          if (!dash.classList.contains('hidden')) {
+            loadVisitorStats();
+          }
+        }).observe(dash, { attributes: true, attributeFilter: ['class'] });
+      }
+    })();
+  </script>
 </body>
 </html>
