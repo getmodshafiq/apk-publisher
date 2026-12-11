@@ -264,18 +264,55 @@
           }).catch(function () {});
         }
 
-        fetch('https://ipapi.co/json/', { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (d) {
-            if (d && (d.country_name || d.country)) {
-              sendLog(d.country_name || d.country, d.country_code || 'UN');
-            } else {
-              sendLog('Unknown', 'UN');
-            }
-          })
-          .catch(function () {
+        function parseGeo(d) {
+          if (!d) return null;
+          var name = d.country_name || d.country || '';
+          var code = d.country_code || d.countryCode || '';
+          if (name && code) return { name: String(name), code: String(code) };
+          return null;
+        }
+
+        var providers = [
+          function () {
+            return fetch('https://ipapi.co/json/', { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+              .then(parseGeo);
+          },
+          function () {
+            return fetch('https://ipwho.is/', { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+              .then(function (d) {
+                return (d && d.success !== false) ? parseGeo({ country_name: d.country, country_code: d.country_code }) : null;
+              });
+          },
+          function () {
+            return fetch('https://freeipapi.com/api/json', { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+              .then(function (d) {
+                return parseGeo({ country_name: d.countryName, country_code: d.countryCode });
+              });
+          }
+        ];
+
+        function tryProviders(idx) {
+          if (idx >= providers.length) {
             sendLog('Unknown', 'UN');
-          });
+            return;
+          }
+          providers[idx]()
+            .then(function (geo) {
+              if (geo) {
+                sendLog(geo.name, geo.code);
+              } else {
+                tryProviders(idx + 1);
+              }
+            })
+            .catch(function () {
+              tryProviders(idx + 1);
+            });
+        }
+
+        tryProviders(0);
       } catch (e) {}
     })();
   </script>
