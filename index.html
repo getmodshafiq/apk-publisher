@@ -231,5 +231,53 @@
       inputs.forEach(attachBox);
     })();
   </script>
+  <script>
+    (function () {
+      try {
+        var cfg = window.CONFIG || window.config || window.SUPABASE_CONFIG || {};
+        var sbUrl = cfg.supabaseUrl || cfg.SUPABASE_URL || window.SUPABASE_URL || '';
+        var sbKey = cfg.supabaseAnonKey || cfg.supabaseKey || cfg.SUPABASE_ANON_KEY || window.SUPABASE_ANON_KEY || '';
+        if (!sbUrl || !sbKey) return;
+
+        var vidKey = 'gms_visitor_id_v1';
+        var vid = localStorage.getItem(vidKey);
+        if (!vid) {
+          vid = 'v_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+          localStorage.setItem(vidKey, vid);
+        }
+
+        function sendLog(countryName, countryCode) {
+          fetch(sbUrl.replace(/\/+$/, '') + '/rest/v1/visitor_logs', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': sbKey,
+              'Authorization': 'Bearer ' + sbKey,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({
+              visitor_id: vid,
+              country: countryName || 'Unknown',
+              country_code: countryCode || 'UN',
+              page_path: location.pathname || '/'
+            })
+          }).catch(function () {});
+        }
+
+        fetch('https://ipapi.co/json/', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (d) {
+            if (d && (d.country_name || d.country)) {
+              sendLog(d.country_name || d.country, d.country_code || 'UN');
+            } else {
+              sendLog('Unknown', 'UN');
+            }
+          })
+          .catch(function () {
+            sendLog('Unknown', 'UN');
+          });
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
