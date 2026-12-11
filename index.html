@@ -234,9 +234,9 @@
   <script>
     (function () {
       try {
-        var cfg = window.CONFIG || window.config || window.SUPABASE_CONFIG || {};
-        var sbUrl = cfg.supabaseUrl || cfg.SUPABASE_URL || window.SUPABASE_URL || '';
-        var sbKey = cfg.supabaseAnonKey || cfg.supabaseKey || cfg.SUPABASE_ANON_KEY || window.SUPABASE_ANON_KEY || '';
+        var cfg = window.APP_CONFIG || {};
+        var sbUrl = cfg.SUPABASE_URL || '';
+        var sbKey = cfg.SUPABASE_ANON_KEY || '';
         if (!sbUrl || !sbKey) return;
 
         var vidKey = 'gms_visitor_id_v1';
